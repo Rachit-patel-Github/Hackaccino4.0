@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Transport Tracker",
+    "slug": "transport-tracker",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "platforms": ["android", "ios", "web"],
+    "android": {
+      "package": "com.transporttracker.app"
+    },
+    "ios": {
+      "bundleIdentifier": "com.transporttracker.app"
+    }
+  }
+}
