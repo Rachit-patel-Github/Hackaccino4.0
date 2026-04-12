@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: hackaccino4-transport-tracker-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    buildFilter:
+      paths:
+        - backend/**
+        - render.yaml
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGIN_PATTERNS
+        value: http://localhost:*,http://127.0.0.1:*,https://*.onrender.com
+
+  - type: web
+    name: hackaccino4-transport-tracker-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build:web
+    staticPublishPath: dist
+    buildFilter:
+      paths:
+        - frontend/**
+        - render.yaml
+    envVars:
+      - key: SKIP_INSTALL_DEPS
+        value: true
+      - key: EXPO_PUBLIC_API_BASE_URL
+        value: /api
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://hackaccino4-transport-tracker-backend.onrender.com/*
+      - type: rewrite
+        source: /*
+        destination: /index.html
